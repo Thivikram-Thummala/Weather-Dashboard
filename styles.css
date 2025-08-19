@@ -1,0 +1,52 @@
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    
+    .weather-card {
+        background: #1B1A55;
+        border: 1px solid #535C91;
+        transition: all 0.3s ease;
+    }
+    
+    .weather-card:hover {
+        border-color: #9290C3;
+        box-shadow: 0 0 25px rgba(146, 144, 195, 0.5), 0 0 50px rgba(146, 144, 195, 0.3);
+    }
+    
+    .detail-card {
+        background: #535C91;
+        border: 1px solid #9290C3;
+        transition: all 0.3s ease;
+    }
+    
+    .detail-card:hover {
+        border-color: #9290C3;
+        box-shadow: 0 0 20px rgba(146, 144, 195, 0.4), 0 0 40px rgba(146, 144, 195, 0.2);
+    }
+    
+    .dark-mode {
+        background: #070F2B;
+    }
+    
+    
+    .loading-spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top: 3px solid white;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.8s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+
+
+</head>
+<body class="min-h-screen dark-mode">
+    <div class="container mx-auto px-4 py-8">
+
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <!-- Header Design -->
+            <div class="relative w-full">
+                <div class="bg-white/8 backdrop-blur-md border border-white/20 rounded-xl px-6 py-4 w-full">
+                    <div class="flex items-center justify-center mb-3">
+                        <div class="text-3xl mr-3">🌤️</div>
+                        <div>
+                            <h1 class="text-3xl md:text-4xl font-bold text-white tracking-wider" style="font-family: 'Orbitron', monospace; letter-spacing: 0.1em;">
+                                WEATHER DASHBOARD
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-white/80 font-medium">Real-time weather information</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="max-w-md mx-auto mb-8">
+            <div class="flex gap-3">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Enter city name (e.g., London, UK)"
+                    class="flex-1 px-4 py-3 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white/30"
+                    value="London,UK"
+                >
+                <button 
+                    id="searchBtn"
+                    class="px-6 py-3 bg-white/20 hover:bg-white/30 rounded-lg text-white font-medium transition-all duration-200 whitespace-nowrap"
+                >
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-white">Fetching weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="hidden max-w-md mx-auto">
+            <div class="bg-red-500/20 backdrop-blur-md border border-red-300/30 rounded-lg p-4 text-center">
+                <p class="text-white font-medium">Unable to fetch weather data</p>
+                <p class="text-white/80 text-sm mt-1">Please check the city name and try again</p>
+            </div>
+        </div>
+
+        <!-- Weather Content -->
+        <div id="weatherContent" class="hidden fade-in">
+            <!-- Main Weather Card -->
+            <div class="weather-card rounded-2xl p-8 text-white text-center mb-8 max-w-2xl mx-auto">
+                <div class="flex items-center justify-center mb-4">
+                    <img id="weatherIcon" src="" alt="Weather Icon" class="w-20 h-20 mr-4">
+                    <div>
+                        <h2 id="cityName" class="text-3xl font-bold"></h2>
+                        <p id="weatherDescription" class="text-xl capitalize"></p>
+                    </div>
+                </div>
+                
+                <div class="text-6xl font-light mb-4">
+                    <span id="temperature"></span>°C
+                </div>
+                
+                <div class="flex justify-center space-x-8 text-sm">
+                    <div>
+                        <p class="text-white/70">Feels like</p>
+                        <p id="feelsLike" class="font-semibold"></p>
+                    </div>
+                    <div>
+                        <p class="text-white/70">Humidity</p>
+                        <p id="humidity" class="font-semibold"></p>
+                    </div>
+                    <div>
+                        <p class="text-white/70">Wind</p>
+                        <p id="windSpeed" class="font-semibold"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Information Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Temperature Details -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        🌡️ Temperature Details
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Current</span>
+                            <span id="tempCurrent" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Feels Like</span>
+                            <span id="tempFeels" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Min Temperature</span>
+                            <span id="tempMin" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Max Temperature</span>
+                            <span id="tempMax" class="font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atmospheric Conditions -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        🌪️ Atmospheric Conditions
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Pressure</span>
+                            <span id="pressure" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Humidity</span>
+                            <span id="humidityDetail" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Visibility</span>
+                            <span id="visibility" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Sea Level</span>
+                            <span id="seaLevel" class="font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wind Information -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        💨 Wind Information
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Speed</span>
+                            <span id="windSpeedDetail" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Direction</span>
+                            <span id="windDirection" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Gust</span>
+                            <span id="windGust" class="font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sun Information -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        ☀️ Sun Information
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Sunrise</span>
+                            <span id="sunrise" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Sunset</span>
+                            <span id="sunset" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Daylight</span>
+                            <span id="daylight" class="font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Information -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        📍 Location Information
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Country</span>
+                            <span id="country" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Coordinates</span>
+                            <span id="coordinates" class="font-medium text-xs"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Timezone</span>
+                            <span id="timezone" class="font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="detail-card rounded-xl p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-4 flex items-center">
+                        ℹ️ Additional Details
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Cloudiness</span>
+                            <span id="cloudiness" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Weather ID</span>
+                            <span id="weatherId" class="font-medium"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/70">Last Updated</span>
+                            <span id="lastUpdated" class="font-medium text-xs"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+</body>
+</html>
